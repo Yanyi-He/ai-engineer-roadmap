@@ -53,4 +53,6 @@ class OpenAICompatibleModel:
 
 def model_from_env():
     base, key, model = os.environ.get('LLM_BASE_URL'), os.environ.get('LLM_API_KEY'), os.environ.get('LLM_MODEL')
+    if any((base, key, model)) and not all((base, key, model)):
+        raise ValueError('Set LLM_BASE_URL, LLM_API_KEY and LLM_MODEL together, or none for the extractive baseline')
     return OpenAICompatibleModel(base, key, model) if base and key and model else ExtractiveModel()
