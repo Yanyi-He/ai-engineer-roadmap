@@ -36,6 +36,7 @@
 3. [知识树](docs/zh/knowledge-tree.md)：17 个模块、127 个单元、708 条主题分支。
 4. [自测题](docs/zh/self-check.md)：每个单元 3 道面试式问题，共 381 道，面试前查漏补缺。
 5. [实验](docs/zh/labs.md) → [综合项目](docs/zh/capstones.md) → [能力评审](docs/zh/assessment.md)。
+   [项目验收清单](docs/zh/project-acceptance.md)、[P3/P4 开题示例](docs/zh/capstone-examples.md)和 [JD—作品映射](docs/zh/jd-project-map.md)帮助把学习成果变成可验证的求职证据。
 6. [技术选择](docs/zh/stack-decisions.md)、[开源项目研究](docs/zh/open-source.md)、[资源筛选](docs/zh/resource-policy.md)。
 
 [CS329Z / CS336 课程对照](docs/zh/course-audit.md)：两门课的内容分别落在哪些单元、学到多深。
