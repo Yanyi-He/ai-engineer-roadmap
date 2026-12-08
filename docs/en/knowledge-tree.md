@@ -670,18 +670,18 @@ Build tool services such as MCP servers that any client can call, with clear per
   - Identity, approval, audit and idempotency
   - Tool success, business success and call correctness
 - **[10.2 MCP protocol and lifecycle](modules/10.md#unit-10-2)** · `core` · [MCP: Build a Server](https://modelcontextprotocol.io/docs/develop/build-server)
-  - Hosts/clients/servers, JSON-RPC and initialization
-  - Tools/resources/prompts and capability boundaries
-  - Stdio, Streamable HTTP, sessions and connections
-  - Pagination, notifications, progress, cancellation and errors
-  - Protocol versions, capabilities and compatibility
-  - Client features: sampling, elicitation and roots; UI extensions such as MCP Apps
+  - Hosts/clients/servers and JSON-RPC; requests carry version and capabilities, explicit handles hold cross-call state
+  - Tools/resources/prompts, server/discover and capability boundaries
+  - Stdio and Streamable HTTP: one POST per request, Mcp-Method/Mcp-Name headers, scaling without sessions
+  - MRTR: input_required, inputResponses and requestState; form and URL elicitation
+  - Pagination, list caching (ttlMs, cacheScope), progress, cancellation, subscriptions/listen and errors
+  - Version negotiation, legacy initialize fallback, extensions (Tasks, MCP Apps) and deprecated roots, sampling and logging
 - **[10.3 SDK development, auth and remote deployment](modules/10.md#unit-10-3)** · `core` · [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)
-  - Official SDKs, typed handlers and dependencies
-  - Remote identity, OAuth, audience, scopes and consent
-  - Trusted principals, tenancy and token-passthrough risks
-  - Proxies, TLS, sessions, timeouts, limits and deployment
-  - Local/external clients and contract tests
+  - Official SDKs, supported protocol versions, typed handlers and dependencies
+  - Remote identity: OAuth 2.1, protected resource metadata, CIMD (DCR deprecated), audience, scopes, iss validation and consent
+  - Trusted principals, tenancy, user-bound state handles and token-passthrough risks
+  - Proxies, TLS, header-based routing and limits, requestState keys, timeouts and multi-replica deployment
+  - Local/external clients and contract tests across protocol versions
 - **[10.4 Untrusted data and tool safety](modules/10.md#unit-10-4)** · `core` · [MCP Security Best Practices](https://modelcontextprotocol.io/specification/latest/basic/security_best_practices)
   - Direct/indirect injection and data/instruction boundaries
   - Least privilege, allowlists and action digests
