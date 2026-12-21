@@ -13,3 +13,4 @@ artifacts/
 .promptfoo/
 
 .pytest_cache/
+.p2-state/

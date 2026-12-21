@@ -468,15 +468,15 @@
 
 ### [10.2 MCP 协议与生命周期](modules/10.md#unit-10-2) · `core`
 
-- [ ] 解释 MCP 中 host、client 和 server 的关系，以及 tools、resources 和 prompts 三类能力的区别。
-- [ ] stdio 和 Streamable HTTP 两种传输各适合什么场景？远程 MCP server 的连接频繁断开时如何排查？
-- [ ] 说明 MCP 初始化时的能力协商与版本兼容，以及 sampling、elicitation 和 roots 这些客户端能力的用途。
+- [ ] 解释 MCP 中 host、client 和 server 的关系，以及 tools、resources 和 prompts 的区别。没有 initialize 握手以后，协议版本和客户端能力怎样传递和协商？
+- [ ] stdio 和 Streamable HTTP 各适合什么场景？远程 server 扩成多副本、放到轮询负载均衡后面以后，新版客户端在 input_required 之后的重试偶发失败，旧版客户端频繁丢会话，分别怎么排查？
+- [ ] 一个工具执行前要用户确认，用 MRTR 设计这一轮交互，并说明 requestState 怎样防篡改和重放。sampling 和 roots 弃用以后，原来靠它们满足的需求分别怎么实现？
 
 ### [10.3 SDK 开发、认证与远程部署](modules/10.md#unit-10-3) · `core`
 
-- [ ] 远程 MCP server 的 OAuth 授权流程是怎样的？audience 和 scope 为什么重要？
+- [ ] 远程 MCP server 的 OAuth 授权流程是怎样的？audience、scope 和 iss 校验各防什么问题？客户端注册为什么从 DCR 转向 CIMD？
 - [ ] 为什么 MCP server 不应把收到的用户令牌直接透传给下游 API（token passthrough）？会带来什么风险？
-- [ ] 用官方 SDK 实现一个带鉴权的远程 MCP server，列出部署时 TLS、会话、超时、限流和契约测试的要点。
+- [ ] 用官方 SDK 实现一个带鉴权的远程 MCP server 并部署成多副本，列出 TLS、请求头校验、requestState 密钥、超时、限流和新旧客户端契约测试的要点。
 
 ### [10.4 不可信数据与工具安全](modules/10.md#unit-10-4) · `core`
 

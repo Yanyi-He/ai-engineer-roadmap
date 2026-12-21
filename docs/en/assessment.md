@@ -2,6 +2,8 @@
 
 The [self-check questions](self-check.md) test single units; this page reviews a whole project. The rubric is this roadmap’s own, for judging whether a project is ready to show employers. Ideally someone who didn’t build it does the review: they set it up from a clean environment and ask for a change you didn’t know about in advance. If you review your own work, record it as a self-review.
 
+For level promotion, attach the [acceptance checklist](project-acceptance.md) with implementation links, commands and results. Record independent capability scores separately from L2 deployment/use evidence. A skeleton without real-model, identity or recovery acceptance remains L1.
+
 | Capability | Minimum independent performance | Evidence |
 |---|---|---|
 | Problem definition | Specify task, non-goals, error costs and acceptance; justify using an LLM | Task card, baseline, user feedback or explicit proxy labels |

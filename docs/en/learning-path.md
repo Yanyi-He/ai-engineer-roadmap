@@ -4,7 +4,7 @@ This page answers three questions: what to study first, how long it takes, and w
 
 ## The core route in four phases
 
-The plan below assumes backend experience and 10–15 hours a week, about 18 weeks in total. Don’t leave math and model internals (03–04) for the end; fit a little in every week from week 1.
+The plan below assumes backend experience and about 15 hours a week, using 18 weeks as a reference schedule. Calculate the actual duration from the 210–310-hour budget below. Don’t leave math and model internals (03–04) for the end; fit a little in every week from week 1.
 
 | Phase | Weeks | Study | Build |
 |---|---|---|---|
@@ -25,7 +25,7 @@ At 10–15 hours a week, 18 weeks give you 180–270 hours. The core route has 7
 | 10 labs | 60–90 | Do the main path under "Deliverables" first, about 6–9 hours each; leave the fault drills under "Acceptance" until the project goes for L2 |
 | One project to L2 | 40–60 | Deployment, eval set, CI, real users and one written-up optimization |
 | Coding-interview practice | 40–60 | 3 hours a week from week 1, by topic from [LeetCode Top Interview 150](https://leetcode.com/studyplan/top-interview-150/) or a similar list; timed mocks in the last 3 weeks |
-| Total | 210–310 | Fits about 18 weeks at 15 hours a week; at 10 hours a week, plan for 22–24 weeks |
+| Total | 210–310 | About 14–21 weeks at 15 hours/week or 21–31 at 10; add buffer for pilot recruitment, external integration and rework |
 
 AIE roles at large North American tech companies (Amazon, Microsoft, Google and others) still include algorithm and system-design rounds, so start coding practice in week 1. Chinese employers and AI-native companies lean more on project deep-dives and RAG/agent design, so part of the practice time can go to polishing the project instead.
 
@@ -33,7 +33,7 @@ AIE roles at large North American tech companies (Amazon, Microsoft, Google and 
 
 | Background | Hours per week | Core route | Focus |
 |---|---|---|---|
-| 2+ years of backend or full-stack work | 10–15 | About 18–24 weeks, interview practice included | Skip most of 01–02; spend the time on 05–11 and 14, and bring a project to L2 |
+| 2+ years of backend or full-stack work | 10–15 | 210–310 hours: about 14–21 weeks at 15 hours/week or 21–31 at 10, plus buffer | Skip most of 01–02; spend the time on 05–11 and 14, and bring a project to L2 |
 | Already building AI apps (RAG, LangGraph) | 8–10 | About 8–12 weeks | Fill in evaluation (11), security (10.4–10.7, 14.7), shipping (14) and portfolio work |
 | New graduate or career changer | 15–20 | About 6–9 months | Study 01–04 in full; get one project to L1, then to L2 |
 | Adding a specialization | — | Another 6–10 weeks | Post-training (12) or inference optimization (13), not both |
@@ -68,9 +68,9 @@ Chip Huyen’s *AI Engineering* is worth reading but costs money; the author’s
 
 You can start applying when these are true, even if you haven’t finished every unit:
 
-- At least one project is at L2: deployed to the cloud, with an evaluation set, CI and a few real users.
+- Aim for the [L2 checklist](project-acceptance.md): real-model independent evaluation, permissions, recovery, deployment and actual use. Eligible internship/early-career candidates can also apply with completed L1 work while improving it, clearly labeling its current scope.
 - You can walk through one improvement: what you changed, how you measured it, how much it helped and what it cost.
 - You can answer most core self-check questions without notes.
-- You have compared three target job descriptions with your skills and keep a list of the gaps you are closing while you apply.
+- You have filled the [coverage table](jd-project-map.md) for three same-market, same-level roles, checking qualifications before closing core skill/evidence gaps.
 
 For training or platform roles, add a project in that specialization. For what interviews test, see the [assessment](assessment.md) and [module 15](modules/15.md).

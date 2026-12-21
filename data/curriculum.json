@@ -3555,35 +3555,35 @@
         "depth": "implement",
         "track": "core",
         "primary_resource": "mcp-server",
-        "read_zh": "Architecture、生命周期、server/client primitives 和 transport。",
-        "read_en": "Architecture, lifecycle, primitives and transports.",
+        "read_zh": "2026-07-28 版规范：Architecture、Base Protocol 的无状态要求、Versioning、MRTR、Subscriptions、Streamable HTTP、Key Changes 和 Deprecated Features；再照 Build a Server 动手。",
+        "read_en": "The 2026-07-28 spec: Architecture, statelessness in Base Protocol, Versioning, MRTR, Subscriptions, Streamable HTTP, Key Changes and Deprecated Features; then work through Build a Server.",
         "topics_zh": [
-          "host/client/server、JSON-RPC 和初始化协商",
-          "tools/resources/prompts 及能力边界",
-          "stdio、Streamable HTTP、session 和连接状态",
-          "分页、notification、progress、cancel 与错误",
-          "协议版本、客户端能力与兼容测试",
-          "客户端能力：sampling、elicitation、roots；MCP Apps 等 UI 扩展"
+          "host/client/server、JSON-RPC；请求自带版本和能力，跨请求状态用显式句柄",
+          "tools/resources/prompts、server/discover 与能力边界",
+          "stdio 与 Streamable HTTP：每个请求一个 POST、Mcp-Method/Mcp-Name 请求头、无 session 横向扩展",
+          "MRTR：input_required、inputResponses 与 requestState；elicitation 的 form/URL 模式",
+          "分页、列表缓存（ttlMs、cacheScope）、progress、cancel、subscriptions/listen 与错误码",
+          "版本协商、旧版 initialize 回退、扩展（Tasks、MCP Apps），以及已弃用的 roots、sampling、logging"
         ],
         "topics_en": [
-          "Hosts/clients/servers, JSON-RPC and initialization",
-          "Tools/resources/prompts and capability boundaries",
-          "Stdio, Streamable HTTP, sessions and connections",
-          "Pagination, notifications, progress, cancellation and errors",
-          "Protocol versions, capabilities and compatibility",
-          "Client features: sampling, elicitation and roots; UI extensions such as MCP Apps"
+          "Hosts/clients/servers and JSON-RPC; requests carry version and capabilities, explicit handles hold cross-call state",
+          "Tools/resources/prompts, server/discover and capability boundaries",
+          "Stdio and Streamable HTTP: one POST per request, Mcp-Method/Mcp-Name headers, scaling without sessions",
+          "MRTR: input_required, inputResponses and requestState; form and URL elicitation",
+          "Pagination, list caching (ttlMs, cacheScope), progress, cancellation, subscriptions/listen and errors",
+          "Version negotiation, legacy initialize fallback, extensions (Tasks, MCP Apps) and deprecated roots, sampling and logging"
         ],
-        "build_zh": "构建本地 server/client 并记录完整协议交互。",
-        "build_en": "Build a local server/client and inspect protocol interactions.",
+        "build_zh": "用官方 SDK 写本地 server/client，记录一次完整的 tools/call：逐请求元数据、一轮 input_required 重试和一次取消；再确认旧版 initialize 客户端仍能连上。",
+        "build_en": "Build a local server/client with an official SDK and record a full tools/call: per-request metadata, one input_required retry and one cancellation; then confirm a legacy initialize-based client can still connect.",
         "checks_zh": [
-          "解释 MCP 中 host、client 和 server 的关系，以及 tools、resources 和 prompts 三类能力的区别。",
-          "stdio 和 Streamable HTTP 两种传输各适合什么场景？远程 MCP server 的连接频繁断开时如何排查？",
-          "说明 MCP 初始化时的能力协商与版本兼容，以及 sampling、elicitation 和 roots 这些客户端能力的用途。"
+          "解释 MCP 中 host、client 和 server 的关系，以及 tools、resources 和 prompts 的区别。没有 initialize 握手以后，协议版本和客户端能力怎样传递和协商？",
+          "stdio 和 Streamable HTTP 各适合什么场景？远程 server 扩成多副本、放到轮询负载均衡后面以后，新版客户端在 input_required 之后的重试偶发失败，旧版客户端频繁丢会话，分别怎么排查？",
+          "一个工具执行前要用户确认，用 MRTR 设计这一轮交互，并说明 requestState 怎样防篡改和重放。sampling 和 roots 弃用以后，原来靠它们满足的需求分别怎么实现？"
         ],
         "checks_en": [
-          "Explain how hosts, clients and servers relate in MCP, and how tools, resources and prompts differ.",
-          "When do stdio and Streamable HTTP each fit? How would you troubleshoot a remote MCP server whose connections keep dropping?",
-          "Explain capability negotiation and version compatibility during MCP initialization, and what client features such as sampling, elicitation and roots are for."
+          "Explain how hosts, clients and servers relate in MCP, and how tools, resources and prompts differ. Without an initialize handshake, how are the protocol version and client capabilities conveyed and negotiated?",
+          "When do stdio and Streamable HTTP each fit? After a remote server is scaled to several replicas behind a round-robin load balancer, new clients’ retries after input_required sometimes fail and legacy clients keep losing their sessions. How do you diagnose each?",
+          "A tool needs user confirmation before it acts. Design that exchange with MRTR and explain how requestState is protected against tampering and replay. With sampling and roots deprecated, how do you meet the needs they used to serve?"
         ],
         "jd_keys": [
           "mcp",
@@ -3603,33 +3603,33 @@
         "depth": "implement",
         "track": "core",
         "primary_resource": "mcp-sdk",
-        "read_zh": "Server/client 实现、transport、认证与测试。",
-        "read_en": "Server/client implementation, transports, auth and tests.",
+        "read_zh": "v2 的 server/client、transport、授权与测试；部署看 Deploy & scale 和 Serving legacy clients。",
+        "read_en": "v2 servers/clients, transports, authorization and tests; for deployment, read Deploy & scale and Serving legacy clients.",
         "topics_zh": [
-          "官方 SDK、typed schema、工具 handler 和依赖注入",
-          "远程身份、OAuth、audience、scope 与用户授权",
-          "principal 注入、租户过滤、token passthrough 风险",
-          "反向代理、TLS、会话、超时、限流与部署",
-          "本地客户端、外部客户端与契约测试"
+          "官方 SDK 及其支持的协议版本、typed schema、工具 handler 和依赖注入",
+          "远程身份：OAuth 2.1、Protected Resource Metadata、CIMD 注册（DCR 已弃用）、audience、scope、iss 校验与用户授权",
+          "principal 注入、租户过滤、状态句柄绑定用户、token passthrough 风险",
+          "反向代理、TLS、Mcp-Method/Mcp-Name 头路由与限流、requestState 密钥、超时与多副本部署",
+          "本地客户端、外部客户端与跨协议版本的契约测试"
         ],
         "topics_en": [
-          "Official SDKs, typed handlers and dependencies",
-          "Remote identity, OAuth, audience, scopes and consent",
-          "Trusted principals, tenancy and token-passthrough risks",
-          "Proxies, TLS, sessions, timeouts, limits and deployment",
-          "Local/external clients and contract tests"
+          "Official SDKs, supported protocol versions, typed handlers and dependencies",
+          "Remote identity: OAuth 2.1, protected resource metadata, CIMD (DCR deprecated), audience, scopes, iss validation and consent",
+          "Trusted principals, tenancy, user-bound state handles and token-passthrough risks",
+          "Proxies, TLS, header-based routing and limits, requestState keys, timeouts and multi-replica deployment",
+          "Local/external clients and contract tests across protocol versions"
         ],
         "build_zh": "部署远程只读 MCP 服务并测试错误凭证和撤销授权。",
         "build_en": "Deploy read-only remote MCP and test invalid/revoked credentials.",
         "checks_zh": [
-          "远程 MCP server 的 OAuth 授权流程是怎样的？audience 和 scope 为什么重要？",
+          "远程 MCP server 的 OAuth 授权流程是怎样的？audience、scope 和 iss 校验各防什么问题？客户端注册为什么从 DCR 转向 CIMD？",
           "为什么 MCP server 不应把收到的用户令牌直接透传给下游 API（token passthrough）？会带来什么风险？",
-          "用官方 SDK 实现一个带鉴权的远程 MCP server，列出部署时 TLS、会话、超时、限流和契约测试的要点。"
+          "用官方 SDK 实现一个带鉴权的远程 MCP server 并部署成多副本，列出 TLS、请求头校验、requestState 密钥、超时、限流和新旧客户端契约测试的要点。"
         ],
         "checks_en": [
-          "How does OAuth authorization work for a remote MCP server? Why do audience and scope matter?",
+          "How does OAuth authorization work for a remote MCP server? What do audience binding, scopes and iss validation each protect against? Why is client registration moving from DCR to CIMD?",
           "Why shouldn’t an MCP server pass a user’s token straight through to downstream APIs (token passthrough)? What risks does that create?",
-          "Implement an authenticated remote MCP server with an official SDK, and list the deployment points: TLS, sessions, timeouts, rate limits and contract tests."
+          "Implement an authenticated remote MCP server with an official SDK and deploy it as several replicas. List the points for TLS, header validation, requestState keys, timeouts, rate limits and contract tests with legacy and current clients."
         ],
         "jd_keys": [
           "mcp",

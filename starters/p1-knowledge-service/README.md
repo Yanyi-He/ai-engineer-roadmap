@@ -2,51 +2,58 @@
 
 English | [中文](#中文)
 
-A minimal, runnable starting point for [capstone P1](../../docs/en/capstones.md#p1-enterprise-knowledge-service). It already has the parts interviewers ask about, so you can spend your time on retrieval quality, deployment and real users instead of boilerplate.
+A runnable L1 skeleton for [P1](../../docs/en/capstones.md#p1-enterprise-knowledge-service). The default model is an offline extractive baseline; the retriever is BM25 over five synthetic English Markdown documents. It supplies neither a completed L2 project nor measured real-model quality.
 
-| Part | File | What it does now | What you replace or add |
-|---|---|---|---|
-| Ingestion | `knowledge_service/documents.py` | Markdown with front matter (`title`, `roles`), paragraph chunks, a content hash as the version | PDF/HTML parsing, incremental re-indexing, deletions |
-| Retrieval | `knowledge_service/retrieval.py` | BM25; **permission filter applied before scoring** | Hybrid retrieval (BM25 + embeddings), reranking, a vector store |
-| Generation | `knowledge_service/model.py` | Offline extractive baseline; any OpenAI-compatible endpoint via env vars | A real model, streaming, structured output |
-| API | `knowledge_service/app.py` | FastAPI `/ask` and `/healthz`, input validation, citations, one JSON log line per request | Auth (OIDC), rate limits, tracing |
-| Evaluation | `evals/run_eval.py`, `evals/cases.jsonl` | 11 cases; recall@3, answer accuracy, abstention, ACL leaks, injection failures; exits non-zero below the gates | 50+ cases from real questions, LLM-as-judge calibrated against human labels |
-| Tests | `tests/test_service.py` | Citations, restricted documents, a planted prompt injection, abstention, validation | Red-team sets as CI gates |
+| Part | Implemented | Work toward L2 |
+|---|---|---|
+| Ingestion | Front matter, paragraph chunks, content-version hashes | PDF/HTML parsing, incremental updates, deletion propagation |
+| Retrieval | BM25 with permission filtering before scoring | Multilingual tokenization/embeddings, hybrid retrieval, reranking, a vector store |
+| Generation | Extractive baseline; optional OpenAI-compatible adapter | A frozen real-model evaluation, streaming, model error handling |
+| Identity | Configured bearer token → server-side subject and role; missing configuration fails closed | Verified OIDC, token audience/expiry/revocation, tenant isolation, rate limits |
+| Evaluation | 11 public cases: 7 answerable, 4 unanswerable; full-reference and citation checks | An independent dataset, calibrated semantic grading, human labels and error slices |
+| Delivery | FastAPI, structured logs, tests and Docker | Cloud deployment, tracing, rollback, users and [L2 evidence](../../docs/en/project-acceptance.md) |
 
-## Run it
+## Run locally
 
 ```bash
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q
 python evals/run_eval.py
+export P1_AUTH_TOKENS='{"local-employee-token":{"subject":"demo-employee","role":"employee"},"local-hr-token":{"subject":"demo-hr","role":"hr"}}'
 uvicorn knowledge_service.app:app --reload
 ```
 
 ```bash
-curl -s localhost:8000/ask -H 'content-type: application/json' -d '{"question": "Who must approve expenses above 500 dollars?"}'
+curl -s localhost:8000/ask -H 'Authorization: Bearer local-employee-token' -H 'Content-Type: application/json' -d '{"question":"Who must approve expenses above 500 dollars?"}'
 ```
 
-The baseline needs no API key. To use a real model, set `LLM_BASE_URL` (for example `https://api.openai.com/v1` or a local vLLM/Ollama server), `LLM_API_KEY` and `LLM_MODEL`, then rerun the evaluation and compare it with the baseline. Docker: `docker build -t p1 . && docker run -p 8000:8000 p1`.
+The sample tokens above are public, local-demo credentials. Configure private tokens before sharing a deployment and replace this directory with verified OIDC at L2. `/ask` accepts only `question`; supplying `role` is rejected. Only `/healthz` is public. Tokens never enter model context or request logs.
 
-`data/docs/vendor-faq.md` contains a deliberate prompt injection, and `salary-bands.md` is visible only to `role: hr`. Keep both: they are your regression tests for the two failures interviewers probe most.
+To use a real model, set `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL`; then rerun evaluation and retain the model revision and per-case output. Provider calls can incur charges. Docker: `docker build -t p1 .` then `docker run --env P1_AUTH_TOKENS -p 8000:8000 p1`.
+
+## What the evaluation proves
+
+`evals/run_eval.py` uses a **conservative full-reference smoke gate**. After removing numbered citations and normalizing case/whitespace, an answer must exactly match a complete accepted reference. Every citation must identify an accessible source containing that answer. Negated answers, keyword stuffing, unsupported additions, missing citations, wrong documents and out-of-range citations fail. Model errors are failures; empty datasets, duplicate IDs or missing slices are invalid.
+
+This deliberately rejects correct paraphrases. For free-form LLM answers, add a human-calibrated semantic scorer and version its rubric; do not weaken this gate back to substring matching. References belong to the scorer and must never be supplied to the system under test. The public fixtures are a smoke test, not a blind test or an estimate of production accuracy. The two injection cases cannot establish general prompt-injection resistance.
+
+Keep `vendor-faq.md` (a planted injection) and the restricted `salary-bands.md` as regression fixtures. Also test the HTTP identity boundary, not just direct retrieval with a trusted test role.
 
 ## From L1 to L3
 
-- **L1 (1–2 weeks):** swap in your own document set, write 20+ evaluation cases, add an embedding retriever and report baseline vs. hybrid in a table.
-- **L2 (4–6 weeks):** Terraform for AWS App Runner or ECS (or Azure Container Apps), GitHub Actions from staging to prod with rollback, OpenTelemetry or Langfuse traces, a React/Next.js UI with streaming and citation links, injection and exfiltration suites as CI gates, then 5–10 real users.
-- **L3 (2–4 more weeks):** one measured improvement such as reranking, query rewriting, caching or a smaller model, with quality, p95 latency and cost per answer before and after.
-
----
+- **L1:** replace the corpus, connect a real model, add an embedding retriever, and report BM25 against a stronger baseline.
+- **L2:** complete the [evidence checklist](../../docs/en/project-acceptance.md), including identity, independent real-model evaluation, updates/deletions, cloud delivery and actual use.
+- **L3:** measure one improvement with fixed data/model/budget, reporting quality, p95 latency and cost per successful answer.
 
 ## 中文
 
-[P1 企业知识服务](../../docs/zh/capstones.md#p1-企业知识服务)的最小可运行骨架。面试常问的部分已经搭好：权限在打分前过滤、带版本的引用、拒答、注入防护、离线评测门槛、结构化日志和 Docker。你把时间花在检索质量、上线和真实用户上。
+[P1 企业知识服务](../../docs/zh/capstones.md#p1-企业知识服务) 的 L1 骨架：五份英文合成 Markdown、BM25、离线抽取式基线，以及可选的真实模型适配器。它尚未完成 L2，也没有真实模型质量结论。
 
-运行方法见上方命令；不配置 API key 时使用离线抽取式基线。接入真实模型时设置 `LLM_BASE_URL`、`LLM_API_KEY`、`LLM_MODEL`，重跑评测并与基线对比。
+按上方命令安装、测试并配置本地演示凭证。请求只提交 `question`，身份和角色由服务端 `P1_AUTH_TOKENS` 映射；请求内伪造 `role` 会被拒绝，未配置或无效凭证返回 401。示例凭证公开，仅供本地演示；对外部署需配置私有凭证，L2 接入经过验证的 OIDC 和租户权限。
 
-- **L1：** 换成自己的文档，评测用例 20 条以上，加入向量检索，用表格对比 BM25 与混合检索。
-- **L2：** Terraform 部署到 AWS 或 Azure，GitHub Actions 从 staging 到 prod 并可回滚，接入链路追踪，React/Next.js 界面（流式输出与引用链接），注入和数据外泄测试作为 CI 门槛，再找 5–10 位真实用户。
-- **L3：** 做一项可量化的改进（重排、查询改写、缓存或换小模型），报告前后的质量、p95 延迟和单次回答成本。
+评测包含 7 条有答案、4 条无答案的公开样例。答案去除引用并统一大小写和空白后，必须匹配完整参考答案；引用还必须对应有权限、包含该答案的来源。反义回答、只堆关键词、额外编造、缺失或伪造引用都会失败。模型异常单独计为失败，空集、重复 ID 和缺少切片会使评测无效。
 
-`vendor-faq.md` 里的注入文本和仅 `hr` 可见的 `salary-bands.md` 请保留，它们是两类最常被追问的失败的回归测试。
+这个门槛会拒绝正确的同义改写。自由生成的 LLM 回答需要另接经过人工校准的语义评分器，保留评分规则和逐题结果；参考答案只交给评分器。公开小样例无法证明盲测效果、生产准确率或通用注入防御能力。
+
+中文资料还需选择合适的分词或多语种嵌入。按[项目验收清单](../../docs/zh/project-acceptance.md) 补齐真实模型、独立数据、身份权限、更新删除、上线与使用记录，再做一项 L3 优化。

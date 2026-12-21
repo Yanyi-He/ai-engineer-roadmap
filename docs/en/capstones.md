@@ -2,6 +2,8 @@
 
 All four projects come from delivery work that keeps showing up in enterprise job descriptions. Pick one as your main project, plug in what you built in the labs, then go deep in one direction with measured results. Use openly licensed material, data you create and can publish, or data you have explicit permission to use.
 
+Start with the [JD-to-project coverage table](jd-project-map.md), then submit evidence against the [acceptance checklist](project-acceptance.md). P3 and P4 have [worked proposals and resource budgets](capstone-examples.md), plus reproducible synthetic fixtures.
+
 ## P1 Enterprise knowledge service
 
 **What to build:** Employees in different roles ask questions about policies, product manuals or technical documents and get answers with sources; documents can be updated or withdrawn. Without real company data, use public technical documents and invent departments and permissions.
@@ -59,20 +61,23 @@ Report measured numbers and say which parts use real models and which use simula
 
 ## From project to offer: levels, deployment and evidence
 
-Employers look for three things: can you finish and ship a small product, can you prove it works with a test set and a baseline, and can you defend every choice. Work through the three levels below; bring at least one project to L2 before applying.
+Employers look for three things: can you finish and ship a small product, can you prove it works with a test set and a baseline, and can you defend every choice. Aim for L2 in the main project; eligible candidates can apply while improving it and describe only the evidence actually completed.
 
 | Level | Typical time | Must have |
 |---|---|---|
 | L1 Demo | 1–2 weeks | The core flow runs; 10–20 evaluation cases and a baseline; a README with assumptions, limits and next steps |
-| L2 Production-grade | 4–6 weeks | Deployed to a public cloud; IaC and CI/CD (staging → prod); monitoring and alerts; a web UI; security tests in CI; real users or a pilot |
+| L2 Deliverable | 4–6 weeks, depending on reuse of completed labs | Real-model independent evaluation; identity and durable recovery; public cloud, IaC and CI/CD; an appropriate UI/API consumer; monitoring, rollback, security tests and actual use; every applicable acceptance gate passed |
 | L3 Depth | Another 2–4 weeks | One measured improvement in retrieval quality, agent reliability, cost and latency, post-training or inference |
 
 **What L2 requires**
 
+- **Real models and evaluation:** freeze dataset/model and other versions; run at least one real-model end-to-end evaluation. Keep references out of the tested system; retain raw per-case outputs, errors, slice denominators and human-calibrated grading. Rules/simulations cannot substitute for real-model results.
+- **Identity and recovery:** verify identities, scopes and tenant permissions server-side; test role spoofing, credential expiry and revocation. Persist data/approvals and reproduce redelivery, conflicting payloads, concurrency and hard exits after external commits.
+
 - **Deployment:** AWS or Azure (common at Canadian banks and insurers), resources managed with Terraform, GitHub Actions from staging to prod with rollback, and a public demo or recording.
 - **Observability:** traces, a quality and cost dashboard, at least one alert and a runbook.
-- **Interface:** React/Next.js with streaming output, citation links and approval cards.
-- **Security:** prompt-injection, privilege-escalation and data-exfiltration test sets, with the pass rate as a CI gate.
+- **Interface:** a usable UI or API consumer matched to the task: streaming/citations for P1, approval/recovery for P2, fields/review for P3. Choose React/Next.js against the target JD.
+- **Security:** prompt-injection, privilege-escalation and exfiltration tests in CI, with separate critical-slice gates. Report tested scope/count; zero observed failures is not a universal safety guarantee.
 - **Real use:** 5–10 real users or a pilot, recording usage, success rate, human-correction rate and feedback.
 - **Enterprise systems (P2):** move from mock services to a free SaaS developer environment such as Salesforce Developer Edition, a ServiceNow Personal Developer Instance or Jira Cloud Free.
 - **AI coding tools:** Claude Code, Cursor and similar are fine; document AGENTS.md, human review points and which design decisions are yours in the README.
@@ -81,15 +86,15 @@ Employers look for three things: can you finish and ship a small product, can yo
 
 | Project | Résumé line (replace with your measured numbers) | Interviewers often ask |
 |---|---|---|
-| P1 | Built a permission-aware Q&A service over N internal documents; hybrid retrieval with reranking raised Recall@5 from a to b, with c% citation accuracy, d-second p95 and $e per successful answer | Why hybrid instead of pure vector retrieval? How do you prevent unauthorized access? How soon does a deleted document stop appearing? |
-| P2 | Built a ticket agent with human approval; idempotency keys and reconciliation brought duplicate executions to zero, with a% task success and b% human takeover | What if parameters change after approval? How do you handle external timeouts? Why use, or not use, multiple agents? |
+| P1 | Built a permission-aware Q&A service over N public or authorized documents; on a fixed test set, Recall@5 rose from a to b, with c% citation accuracy, d-second p95 and $e per successful answer | Why hybrid instead of pure vector retrieval? How do you prevent unauthorized access? How soon does a deleted document stop appearing? |
+| P2 | Built a ticket agent with human approval; observed no duplicate effects over N redelivery/recovery tests under stated external idempotency conditions, with a% task success and b% human takeover | What if parameters change after approval? How do you handle external timeouts? Why use, or not use, multiple agents? |
 | P3 | Built a document-extraction pipeline with a% field accuracy; the b% lowest-confidence cases go to human review, cutting review work by c% | How is confidence calibrated? How are reviewer conflicts resolved? How do you prevent PII leaks? |
 | P4 | Optimized a small-model service with quantization and LoRA, cutting cost by y% and p95 by z with at most x quality loss | How do you detect quality loss? How do you estimate memory? Why not a hosted API? |
 
 **Adjusting for the target market**
 
 - **Canadian banks and insurers:** Azure or AWS; add audit logs, model-risk documentation and human-oversight procedures.
-- **China:** prototype in Dify, then move the core flow to LangGraph; integrate a Chinese model and serve it with vLLM.
+- **China:** add required Java, enterprise-platform or low-code integrations for the actual JD. Choose Dify, LangGraph, Chinese models and vLLM against the task, deployment constraints and bottlenecks; see the [role mapping](jd-project-map.md).
 - **North American startups:** TypeScript full stack plus agents, emphasizing iteration speed and evaluation.
 
 **Starter code:** [P1 knowledge service](../../starters/p1-knowledge-service/) and [P2 approval agent](../../starters/p2-approval-agent/) are runnable minimal skeletons (FastAPI, offline evaluation, tests and Docker) to build up to L2.

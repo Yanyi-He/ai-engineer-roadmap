@@ -670,18 +670,18 @@ mindmap
   - 鉴权上下文、审批、审计和幂等
   - 工具成功、业务成功与模型调用正确性的指标
 - **[10.2 MCP 协议与生命周期](modules/10.md#unit-10-2)** · `core` · [MCP: Build a Server](https://modelcontextprotocol.io/docs/develop/build-server)
-  - host/client/server、JSON-RPC 和初始化协商
-  - tools/resources/prompts 及能力边界
-  - stdio、Streamable HTTP、session 和连接状态
-  - 分页、notification、progress、cancel 与错误
-  - 协议版本、客户端能力与兼容测试
-  - 客户端能力：sampling、elicitation、roots；MCP Apps 等 UI 扩展
+  - host/client/server、JSON-RPC；请求自带版本和能力，跨请求状态用显式句柄
+  - tools/resources/prompts、server/discover 与能力边界
+  - stdio 与 Streamable HTTP：每个请求一个 POST、Mcp-Method/Mcp-Name 请求头、无 session 横向扩展
+  - MRTR：input_required、inputResponses 与 requestState；elicitation 的 form/URL 模式
+  - 分页、列表缓存（ttlMs、cacheScope）、progress、cancel、subscriptions/listen 与错误码
+  - 版本协商、旧版 initialize 回退、扩展（Tasks、MCP Apps），以及已弃用的 roots、sampling、logging
 - **[10.3 SDK 开发、认证与远程部署](modules/10.md#unit-10-3)** · `core` · [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)
-  - 官方 SDK、typed schema、工具 handler 和依赖注入
-  - 远程身份、OAuth、audience、scope 与用户授权
-  - principal 注入、租户过滤、token passthrough 风险
-  - 反向代理、TLS、会话、超时、限流与部署
-  - 本地客户端、外部客户端与契约测试
+  - 官方 SDK 及其支持的协议版本、typed schema、工具 handler 和依赖注入
+  - 远程身份：OAuth 2.1、Protected Resource Metadata、CIMD 注册（DCR 已弃用）、audience、scope、iss 校验与用户授权
+  - principal 注入、租户过滤、状态句柄绑定用户、token passthrough 风险
+  - 反向代理、TLS、Mcp-Method/Mcp-Name 头路由与限流、requestState 密钥、超时与多副本部署
+  - 本地客户端、外部客户端与跨协议版本的契约测试
 - **[10.4 不可信数据与工具安全](modules/10.md#unit-10-4)** · `core` · [MCP Security Best Practices](https://modelcontextprotocol.io/specification/latest/basic/security_best_practices)
   - 直接/间接 prompt injection 与数据/指令边界
   - least privilege、tool allowlist 和动作摘要

@@ -18,7 +18,7 @@ jobs:
       - name: Test P1 starter and evaluation gate
         working-directory: starters/p1-knowledge-service
         run: python -B -m pytest -q && python -B evals/run_eval.py
-      - name: Test P2 starter
+      - name: Test P2 starter and task evaluation gate
         working-directory: starters/p2-approval-agent
-        run: python -B -m pytest -q
+        run: python -B -m pytest -q && python -B evals/run_eval.py
       - run: git diff --exit-code

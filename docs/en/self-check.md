@@ -468,15 +468,15 @@ How to use it:
 
 ### [10.2 MCP protocol and lifecycle](modules/10.md#unit-10-2) · `core`
 
-- [ ] Explain how hosts, clients and servers relate in MCP, and how tools, resources and prompts differ.
-- [ ] When do stdio and Streamable HTTP each fit? How would you troubleshoot a remote MCP server whose connections keep dropping?
-- [ ] Explain capability negotiation and version compatibility during MCP initialization, and what client features such as sampling, elicitation and roots are for.
+- [ ] Explain how hosts, clients and servers relate in MCP, and how tools, resources and prompts differ. Without an initialize handshake, how are the protocol version and client capabilities conveyed and negotiated?
+- [ ] When do stdio and Streamable HTTP each fit? After a remote server is scaled to several replicas behind a round-robin load balancer, new clients’ retries after input_required sometimes fail and legacy clients keep losing their sessions. How do you diagnose each?
+- [ ] A tool needs user confirmation before it acts. Design that exchange with MRTR and explain how requestState is protected against tampering and replay. With sampling and roots deprecated, how do you meet the needs they used to serve?
 
 ### [10.3 SDK development, auth and remote deployment](modules/10.md#unit-10-3) · `core`
 
-- [ ] How does OAuth authorization work for a remote MCP server? Why do audience and scope matter?
+- [ ] How does OAuth authorization work for a remote MCP server? What do audience binding, scopes and iss validation each protect against? Why is client registration moving from DCR to CIMD?
 - [ ] Why shouldn’t an MCP server pass a user’s token straight through to downstream APIs (token passthrough)? What risks does that create?
-- [ ] Implement an authenticated remote MCP server with an official SDK, and list the deployment points: TLS, sessions, timeouts, rate limits and contract tests.
+- [ ] Implement an authenticated remote MCP server with an official SDK and deploy it as several replicas. List the points for TLS, header validation, requestState keys, timeouts, rate limits and contract tests with legacy and current clients.
 
 ### [10.4 Untrusted data and tool safety](modules/10.md#unit-10-4) · `core`
 

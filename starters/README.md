@@ -1,13 +1,13 @@
 # Starter code / 起步代码
 
-Runnable skeletons for the two capstones most AIE job descriptions map to. Each runs offline with no API key, has tests and an evaluation gate in CI, and ships a Dockerfile. They get you to L1; the [capstones page](../docs/en/capstones.md#from-project-to-offer-levels-deployment-and-evidence) lists what L2 and L3 require.
+Runnable L1 skeletons for two common AIE delivery scenarios. Each runs offline without a model API key, has tests and an evaluation gate in CI, and ships a Dockerfile. Protected HTTP routes require configured bearer credentials; each README supplies a local-demo setup. The [evidence checklist](../docs/en/project-acceptance.md) defines what remains for L2 and L3.
 
-两个最贴近 AIE 岗位要求的综合项目的可运行骨架：无需 API key 即可离线运行，带测试、CI 评测门槛和 Dockerfile。用它们可以做到 L1，L2、L3 的要求见[综合项目](../docs/zh/capstones.md#从作品到-offer分级上线与证据)。
+两个常见 AIE 交付场景的 L1 骨架：无需模型 API key 即可离线运行，带测试、CI 评测门槛和 Dockerfile。受保护接口需要配置 bearer 凭证，具体 README 附本地演示配置。L2、L3 的证据要求见[项目验收清单](../docs/zh/project-acceptance.md)。
 
 | Starter | Capstone | Core skills shown |
 |---|---|---|
-| [p1-knowledge-service](p1-knowledge-service/) | P1 knowledge service / 企业知识服务 | Permission-filtered retrieval, cited answers, abstention, prompt-injection defence, offline evaluation gates |
-| [p2-approval-agent](p2-approval-agent/) | P2 workflow agent / 流程 Agent | Proposals validated against system records, approval bound to a digest, idempotent execution, timeout reconciliation, audit trail |
+| [p1-knowledge-service](p1-knowledge-service/) | P1 knowledge service / 企业知识服务 | Server-side roles, permission-filtered retrieval, citations, conservative full-reference evaluation and negative grader tests |
+| [p2-approval-agent](p2-approval-agent/) | P2 workflow agent / 流程 Agent | Verified local identities, event deduplication, version-bound approval, bounded refunds, durable recovery and task evaluation |
 
 ```bash
 cd starters/p1-knowledge-service
